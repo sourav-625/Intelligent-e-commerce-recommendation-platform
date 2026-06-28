@@ -1,3 +1,6 @@
+'use client';
+
+import { useRouter } from 'next/navigation';
 import type { Product } from '@/types/product';
 
 interface ProductCardProps {
@@ -5,8 +8,25 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
+  const router = useRouter();
+
+  const handleViewProduct = () => {
+    router.push(`/product/${product.id}`);
+  };
+
   return (
-    <article className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+    <article
+      role="button"
+      tabIndex={0}
+      onClick={handleViewProduct}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          handleViewProduct();
+        }
+      }}
+      className="group cursor-pointer overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+    >
       <div className="relative overflow-hidden bg-slate-100">
         <img
           src={product.thumbnail ?? 'https://via.placeholder.com/400x400?text=Product'}
@@ -23,7 +43,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       <div className="space-y-4 p-6">
         <div className="space-y-2">
           <h3 className="text-xl font-semibold text-slate-900">{product.title}</h3>
-          <p className="text-sm leading-6 text-slate-600 overflow-hidden text-ellipsis">{product.description}</p>
+          <p className="overflow-hidden text-ellipsis text-sm leading-6 text-slate-600">{product.description}</p>
         </div>
 
         <div className="flex items-center justify-between gap-4 text-slate-900">
@@ -33,7 +53,11 @@ export default function ProductCard({ product }: ProductCardProps) {
               <p className="text-sm text-slate-500">{product.rating.toFixed(1)} ★</p>
             ) : null}
           </div>
-          <button className="rounded-full bg-emerald-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-400">
+          <button
+            type="button"
+            onClick={(event) => event.stopPropagation()}
+            className="rounded-full bg-emerald-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-400"
+          >
             Add to cart
           </button>
         </div>

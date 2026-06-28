@@ -8,8 +8,20 @@ export interface Product {
   stock?: number;
   brand?: string;
   category?: string;
+  tags?: string[];
   thumbnail?: string;
   images?: string[];
+  shippingInformation?: string;
+  warrantyInformation?: string;
+  availabilityStatus?: string;
+  returnPolicy?: string;
+  reviews?: Array<{
+    rating: number;
+    comment: string;
+    date: string;
+    reviewerName: string;
+    reviewerEmail: string;
+  }>;
 }
 
 export interface BreadcrumbItem {
